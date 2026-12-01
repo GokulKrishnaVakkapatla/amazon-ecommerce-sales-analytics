@@ -1,0 +1,12 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE states (state_id INTEGER PRIMARY KEY, state_name TEXT UNIQUE NOT NULL);
+CREATE TABLE customers (customer_id INTEGER PRIMARY KEY, state_id INTEGER NOT NULL REFERENCES states, segment TEXT NOT NULL);
+CREATE TABLE categories (category_id INTEGER PRIMARY KEY, category_name TEXT UNIQUE NOT NULL);
+CREATE TABLE products (product_id INTEGER PRIMARY KEY, category_id INTEGER NOT NULL REFERENCES categories, product_name TEXT NOT NULL, list_price REAL NOT NULL CHECK(list_price>0), unit_cost REAL NOT NULL CHECK(unit_cost>=0));
+CREATE TABLE warehouses (warehouse_id INTEGER PRIMARY KEY, warehouse_name TEXT NOT NULL);
+CREATE TABLE inventory (product_id INTEGER REFERENCES products, warehouse_id INTEGER REFERENCES warehouses, stock_qty INTEGER NOT NULL CHECK(stock_qty>=0), reorder_point INTEGER NOT NULL, PRIMARY KEY(product_id,warehouse_id));
+CREATE TABLE orders (order_id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customers, order_date TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('Delivered','Returned','Cancelled','Processing')));
+CREATE TABLE order_items (order_item_id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL REFERENCES orders, product_id INTEGER NOT NULL REFERENCES products, quantity INTEGER NOT NULL CHECK(quantity>0), unit_price REAL NOT NULL CHECK(unit_price>0), discount_amount REAL NOT NULL CHECK(discount_amount>=0), unit_cost REAL NOT NULL CHECK(unit_cost>=0), CHECK(discount_amount<=quantity*unit_price));
+CREATE TABLE shipments (shipment_id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL UNIQUE REFERENCES orders, warehouse_id INTEGER NOT NULL REFERENCES warehouses, dispatch_date TEXT, delivery_date TEXT);
+CREATE INDEX idx_orders_date ON orders(order_date);
+CREATE INDEX idx_items_order ON order_items(order_id);
