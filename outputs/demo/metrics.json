@@ -1,0 +1,14 @@
+{
+  "provenance": "synthetic seed-generated demonstration; not actual Amazon data",
+  "orders": 31000,
+  "customers": 750,
+  "states": 12,
+  "gross_sales_inr": 1215571545.0,
+  "delivered_net_revenue_inr": 902165407.45,
+  "delivered_profit_inr": 337582471.08,
+  "delivered_profit_margin": 0.3741913271028512,
+  "return_cancellation_rate": 0.15058064516129033,
+  "late_dispatch_rate": 0.2958551691281563,
+  "dispatched_orders": 27287,
+  "low_stock_product_warehouse_rows": 51
+}
